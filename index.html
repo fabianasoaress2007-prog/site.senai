@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atividade Final SENAI - Código de Conduta</title>
+
+<!-- Fonte elegante do Google -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+<style>
+  /* Reset e base */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0a3cc2 0%, #002a75 100%);
+    color: #f0f4f8;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 20px 60px;
+  }
+
+  /* Canvas fundo */
+  canvas#particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+  header {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  /* Logo SENAI com sombra e sem fundo */
+  header img {
+    width: 220px;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+    margin-bottom: 15px;
+  }
+
+  h1 {
+    font-weight: 600;
+    font-size: 3.2rem;
+    margin-bottom: 6px;
+    letter-spacing: 1.2px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  }
+
+  h3 {
+    font-weight: 300;
+    font-size: 1.3rem;
+    color: #cfd8e9cc;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+  }
+
+  main {
+    max-width: 900px;
+    width: 100%;
+  }
+
+  section.card {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-bottom: 35px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(12px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  section.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+  }
+
+  h2 {
+    font-weight: 600;
+    font-size: 1.8rem;
+    margin-bottom: 14px;
+    border-bottom: 2.5px solid #1e90ff;
+    padding-bottom: 8px;
+    letter-spacing: 0.8px;
+  }
+
+  p {
+    font-weight: 300;
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin-bottom: 18px;
+    color: #dce6f1cc;
+  }
+
+  ul {
+    list-style: inside disc;
+    margin-left: 15px;
+    color: #cbd4e5cc;
+    font-weight: 300;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  ul li {
+    margin-bottom: 8px;
+  }
+
+  footer {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+    color: #a8b5cccc;
+    font-weight: 300;
+    font-size: 0.9rem;
+    padding: 20px 10px 10px;
+    user-select: none;
+    border-top: 1px solid #1c2a57;
+  }
+
+  /* Responsivo */
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 2.4rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+    }
+
+    header img {
+      width: 160px;
+    }
+
+    section.card {
+      padding: 20px 22px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Canvas animado -->
+<canvas id="particles"></canvas>
+
+<header>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHITQ49ReuQ-2mycNa7mrSPXV79PoZ4wIoew&s" alt="Logo SENAI sem fundo" />
+  <h1>Atividade Final SENAI</h1>
+  <h3>Código de Conduta e Manual de Convivência</h3>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>Introdução – Por que este Manual é Essencial?</h2>
+  <p>Em uma turma diversa, onde convergem diferentes culturas, ideias e personalidades, torna-se indispensável estabelecer um conjunto de valores e diretrizes que guiem a convivência harmoniosa e produtiva. Este manual foi elaborado para assegurar que cada aluno tenha um ambiente saudável, estimulante e respeitoso, fundamental para o pleno desenvolvimento acadêmico e pessoal.</p>
+  <p>Mais do que regras, nosso objetivo é construir um compromisso coletivo com a empatia, colaboração e responsabilidade, habilidades imprescindíveis que transcendem o ambiente escolar e se aplicam à vida profissional e social.</p>
+</section>
+
+<section class="card">
+  <h2>Princípios e Valores Fundamentais</h2>
+  <p>Os alicerces da nossa convivência são os valores que inspiram atitudes positivas e reforçam a cultura do respeito mútuo:</p>
+  <ul>
+    <li><strong>Respeito:</strong> reconhecer e valorizar as diferenças individuais, garantindo tratamento justo e digno para todos.</li>
+    <li><strong>Empatia:</strong> colocar-se no lugar do outro, compreendendo suas dificuldades e sentimentos para agir com solidariedade.</li>
+    <li><strong>Responsabilidade:</strong> cumprir compromissos, respeitar prazos e assumir o papel ativo no aprendizado e na organização do grupo.</li>
+    <li><strong>Cooperação:</strong> fomentar o trabalho em equipe, o compartilhamento de conhecimentos e o apoio mútuo.</li>
+    <li><strong>Integridade:</strong> agir com honestidade, transparência e ética em todas as situações.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Comportamentos Esperados para um Ambiente Saudável</h2>
+  <p>Para vivenciar os valores acima, todos os membros da turma devem adotar comportamentos que promovam o respeito e a colaboração:</p>
+  <ul>
+    <li>Ouvir atentamente as opiniões alheias, mesmo quando divergentes.</li>
+    <li>Expressar-se de maneira clara, educada e construtiva.</li>
+    <li>Oferecer ajuda e solidariedade a quem necessitar.</li>
+    <li>Participar ativamente das atividades e discussões.</li>
+    <li>Manter o espaço e materiais organizados e respeitar os horários.</li>
+  </ul>
+  <p>Essas práticas facilitam a construção de um ambiente onde todos se sentem valorizados e motivados a aprender.</p>
+</section>
+
+<section class="card">
+  <h2>Comportamentos a Serem Evitados para Preservar a Harmonia</h2>
+  <p>Existem atitudes que podem comprometer o clima de respeito e cooperação, prejudicando a todos:</p>
+  <ul>
+    <li>Disseminar fofocas, críticas destrutivas ou falas depreciativas sobre colegas.</li>
+    <li>Interromper ou desconsiderar a fala dos outros.</li>
+    <li>Utilizar linguagem ofensiva, agressiva ou discriminatória.</li>
+    <li>Desrespeitar normas da instituição, professores e demais colegas.</li>
+    <li>Provocar ou alimentar conflitos desnecessários e tensões.</li>
+  </ul>
+  <p>Evitar esses comportamentos é essencial para garantir um ambiente seguro e acolhedor para todos.</p>
+</section>
+
+<section class="card">
+  <h2>Como Gerenciar e Resolver Conflitos com Sabedoria</h2>
+  <p>Conflitos são naturais em qualquer grupo, mas é a forma de lidar com eles que define a qualidade da convivência.</p>
+  <ul>
+    <li>Praticar a escuta ativa, dando espaço para o outro se expressar sem julgamentos.</li>
+    <li>Buscar o diálogo aberto e honesto, focando na solução ao invés do problema.</li>
+    <li>Manter a calma e controlar emoções para evitar reações impulsivas.</li>
+    <li>Respeitar a diversidade de opiniões e buscar pontos em comum.</li>
+    <li>Solicitar a mediação de um professor ou responsável quando necessário.</li>
+  </ul>
+  <p>Desenvolver essa habilidade é um passo crucial para a formação de cidadãos conscientes e profissionais preparados.</p>
+</section>
+
+<section class="card">
+  <h2>Ilustrações e Criatividade: Tornando o Manual Vivo</h2>
+  <p>Para que o manual seja uma ferramenta viva e inspiradora, convidamos todos a contribuírem com ilustrações, colagens e desenhos que expressem os valores da turma.</p>
+  <p>Visualizar conceitos como amizade, respeito e trabalho em equipe por meio da arte facilita a compreensão e fortalece o sentimento de pertencimento.</p>
+  <p>Essa participação criativa transforma o manual em um projeto coletivo, reforçando a união e o compromisso de todos.</p>
+</section>
+
+</main>
+
+<footer>
+  Projeto Educacional • SENAI • 2026 • Todos os direitos reservados
+</footer>
+
+<script>
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+  let particlesArray;
+
+  // Ajustar tamanho do canvas
+  function setCanvasSize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  }
+  setCanvasSize();
+  window.addEventListener('resize', setCanvasSize);
+
+  // Criar partículas
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 2 + 1;
+      this.speedX = (Math.random() - 0.5) * 0.7;
+      this.speedY = (Math.random() - 0.5) * 0.7;
+    }
+    update() {
+      this.x += this.speedX;
+      this.y += this.speedY;
+      if (this.x < 0 || this.x > width) this.speedX = -this.speedX;
+      if (this.y < 0 || this.y > height) this.speedY = -this.speedY;
+    }
+    draw() {
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Inicializar partículas
+  function init() {
+    particlesArray = [];
+    for (let i = 0; i < 100; i++) {
+      particlesArray.push(new Particle());
+    }
+  }
+  init();
+
+  // Conectar partículas próximas
+  function connect() {
+    let opacityValue = 0.2;
+    for (let a = 0; a < particlesArray.length; a++) {
+      for (let b = a + 1; b < particlesArray.length; b++) {
+        let dx = particlesArray[a].x - particlesArray[b].x;
+        let dy = particlesArray[a].y - particlesArray[b].y;
+        let distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < 140) {
+          ctx.strokeStyle = `rgba(255,255,255,${opacityValue})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+          ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // Loop de animação
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particlesArray.forEach(p => {
+      p.update();
+      p.draw();
+    });
+    connect();
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+</script>
+
+</body>
+</html>
